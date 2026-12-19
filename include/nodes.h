@@ -1,0 +1,11 @@
+typedef struct {
+    const char *value;
+} node_string;
+
+typedef struct {
+    node_string string;
+} node_out;
+
+typedef struct {
+    node_out *out;
+} node;
