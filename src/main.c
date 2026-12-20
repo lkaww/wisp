@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "front/lexer.h"
+#include "frontend/lexer.h"
+#include "frontend/parser.h"
 
 int main(int argc, char *argv[]) {
     if (argc != 2) {
@@ -16,9 +17,12 @@ int main(int argc, char *argv[]) {
         return 2;
     }
 
-    token *tokens = malloc(sizeof(token));
+    token *tokens = malloc(9 * sizeof(token));
     tokens = analyze_file(input);
+    node *nodes = malloc(3 * sizeof(node));
+    nodes = analyze_tokens(tokens, 9);
     free(tokens);
+    free(nodes);
     
     fclose(input);
     return 0;

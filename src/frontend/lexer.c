@@ -3,8 +3,8 @@
 #include <stdbool.h>
 #include <string.h>
 
-#include "front/lexer.h"
-#include "front/token.h"
+#include "frontend/lexer.h"
+#include "frontend/token.h"
 
 char *token_list[] = {
     "out",
@@ -21,8 +21,8 @@ token *analyze_file(FILE *file) {
     char words[256];
 
     while (fgets(words, sizeof(words), file) != NULL) {
-        token_source *src = build_tokens(words);
-        token *line = analyze_tokens(src);
+        token_source *src = build_sources(words);
+        token *line = analyze_sources(src);
         tokens = realloc(tokens, (total + sources_count) * sizeof(token));
         memcpy(tokens + total, line, sources_count * sizeof(token));
         total += sources_count;
@@ -33,7 +33,7 @@ token *analyze_file(FILE *file) {
     return tokens;
 }
 
-token_source *build_tokens(char* str) {
+token_source *build_sources(char* str) {
     printf("BUILDING TOKENS\n");
 
     char *token_out = calloc(256, sizeof(char));
@@ -72,7 +72,7 @@ token_source *build_tokens(char* str) {
     return sources;
 }
 
-token *analyze_tokens(token_source *tokens_in) {
+token *analyze_sources(token_source *tokens_in) {
     printf("ANALYZING TOKENS\n");
 
     token *tokens_out = malloc(sizeof(token));
