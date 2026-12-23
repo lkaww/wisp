@@ -2,16 +2,16 @@
 A small compiling language. Created with Flex and Bison(GNU). Currently only for linux.
 
 ## How to build
-You need to download Flex, Bison and C compiler. Then run the following commands:
+Requiremets:
+
+clang
+GNU Make
+
+Then run:
 ```
-bison -d -o y.tab.c parser.y
-flex lexer.l
-<YOUR COMPILER NAME> y.tab.c lex.yy.c
-```
-Or:
-```
-chmod +x bld.sh
-./bld.sh
+git clone https://github.com/lkaww/wisp.git
+cd wisp
+make
 ```
 
 ## Usage

@@ -1,12 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "frontend/lexer.h"
+#include "frontend/token.h"
+#include "frontend/ast_nodes.h"
+
 #include "frontend/parser.h"
+#include "frontend/lexer.h"
+#include "backend/asm_generator.h"
 
 int main(int argc, char *argv[]) {
-    if (argc != 2) {
+    if (argc != 3) {
         fprintf(stderr, "bad usage\n");
+        printf("usage: \n");
+        printf("./wisp <input> <output>\n");
         return 1;
     }
 
@@ -17,13 +23,31 @@ int main(int argc, char *argv[]) {
         return 2;
     }
 
-    token *tokens = malloc(9 * sizeof(token));
-    tokens = analyze_file(input);
-    node *nodes = malloc(3 * sizeof(node));
-    nodes = analyze_tokens(tokens, 9);
-    free(tokens);
-    free(nodes);
-    
+    int tokens_count = 0;
+    token *tokens = analyze_file(input, &tokens_count);
     fclose(input);
+
+    int nodes_count = 0;
+    node *ast = analyze_tokens(tokens, tokens_count, &nodes_count);
+    free(tokens);
+
+    printf("nodes count: %d\n", nodes_count);
+
+    char outasm[256];
+    snprintf(outasm, sizeof(outasm), "%s.asm", argv[2]);
+
+    FILE *outputasm = fopen(outasm, "w");
+    generate_asm(ast, nodes_count, outputasm);
+    free(ast);
+    fclose(outputasm);
+
+    char cmd[256];
+    snprintf(cmd, sizeof(cmd), "nasm -f elf64 %s -o %s.o && ld %s.o -o %s", outasm, argv[2], argv[2], argv[2]);
+
+    if (system(cmd) != 0) {
+        fprintf(stderr, "nasm/linker failed\n");
+        return 3;
+    }
+
     return 0;
 }

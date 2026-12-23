@@ -10,10 +10,11 @@ token_type seq_out[] = {
     OUT, ARROW_LEFT, STRING
 };
 
-node *analyze_tokens(token *tokens, int len) {
+node *analyze_tokens(token *tokens, int len, int *count) {
     node *nodes = NULL;
     int curnode = 0;
     int parsed = 0;
+    int parsed_nodes = 0;
 
     for (int i = 0; i < len; i++) {
         if (i == parsed) {
@@ -24,8 +25,10 @@ node *analyze_tokens(token *tokens, int len) {
                     nodes[curnode] = node_add_out(node_add_string(tokens[i+2].string_value));
                     curnode++;
                     parsed += 3;
+                    parsed_nodes += 1;
                     printf("parsed tokens for func out\n");
                     printf("parsed before token %d\n", parsed);
+                    *count = parsed_nodes;
                 }
             }
 

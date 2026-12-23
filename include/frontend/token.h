@@ -14,5 +14,5 @@ typedef struct {
 } token;
 
 typedef struct {
-    char* value;
+    char *value;
 } token_source;

@@ -1,1 +1,0 @@
-clang -march=x86-64 -O2 @targets -o wisp -I./include

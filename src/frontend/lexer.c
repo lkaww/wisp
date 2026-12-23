@@ -15,7 +15,7 @@ char *token_list[] = {
 const short empty_tokens = 2;
 int sources_count = 0;
 
-token *analyze_file(FILE *file) {
+token *analyze_file(FILE *file, int *count) {
     token *tokens = NULL;
     int total = 0;
     char words[256];
@@ -29,6 +29,8 @@ token *analyze_file(FILE *file) {
         free(line);
         free(src);
     }
+
+    *count = total;
 
     return tokens;
 }
@@ -95,6 +97,11 @@ token *analyze_sources(token_source *tokens_in) {
 
         if (!matched) {
             tokens_out[i].type = STRING;
+
+            size_t len = strlen(tokens_in[i].value);
+            tokens_in[i].value[len - 1] = '\0';
+            tokens_in[i].value++;
+            
             tokens_out[i].string_value = strdup(tokens_in[i].value);
             printf("token string: %s\n", tokens_out[i].string_value);
         }
