@@ -1,5 +1,5 @@
 # wisp
-A small compiling language. Created with Flex and Bison(GNU). Currently only for linux.
+A small compiling language. Currently only for linux.
 
 ## How to build
 Requiremets:
@@ -18,7 +18,7 @@ make
 For using, you need download nasm.
 
 ```
-./wisp <script name> <outfile name>
+./wisp <input> <output>
 ```
 
 ## Example

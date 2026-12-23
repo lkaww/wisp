@@ -1,6 +1,8 @@
 CC = clang
 CFLAGS = -march=x86-64 -O2 -Wall -I./include
+
 VPATH = src:src/frontend:src/backend
+
 OBJ = \
 obj/main.o \
 obj/lexer.o \
