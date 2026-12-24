@@ -42,12 +42,16 @@ int main(int argc, char *argv[]) {
     fclose(outputasm);
 
     char cmd[256];
-    snprintf(cmd, sizeof(cmd), "nasm -f elf64 %s -o %s.o && ld %s.o -o %s", outasm, argv[2], argv[2], argv[2]);
+    snprintf(cmd, sizeof(cmd), "fasm %s %s", outasm, argv[2]);
 
     if (system(cmd) != 0) {
-        fprintf(stderr, "nasm/linker failed\n");
+        fprintf(stderr, "fasm failed\n");
         return 3;
     }
+
+    remove(outasm);
+
+    printf("compiled succesfully\n");
 
     return 0;
 }

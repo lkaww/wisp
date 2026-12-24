@@ -13,3 +13,6 @@ wisp: $(OBJ)
 
 obj/%.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJ)

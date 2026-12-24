@@ -1,11 +1,11 @@
 # wisp
-A small compiling language. Created with Flex and Bison(GNU). Currently only for linux.
+A small compiling language. Currently only for linux.
 
 ## How to build
 Requiremets:
 
-clang
-GNU Make
+-clang
+-GNU Make
 
 Then run:
 ```
@@ -31,13 +31,3 @@ out < "working";
 ```
 
 This example in tests/out.wp
-
-Console:
-```
-./wisp tests/out.wp out
-./out
-
-proto
-is
-working
-```
