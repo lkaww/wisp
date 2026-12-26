@@ -7,7 +7,7 @@ typedef struct {
 
 typedef struct {
     node_string string;
-} node_out;
+} node_println;
 
 typedef struct {
     node_string string;
@@ -19,7 +19,7 @@ typedef struct {
 
 
 typedef struct {
-    node_out* out;
+    node_println* println;
 
     node_data* data;
     node_code* code;

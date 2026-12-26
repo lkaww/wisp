@@ -10,14 +10,14 @@ node_string node_add_string(char* _value) {
     return newnode;
 }
 
-node node_add_out(node_string _string) {
-    printf("adding node_out to ast\n");
+node node_add_println(node_string _string) {
+    printf("adding node_println to ast\n");
     node newnode;
 
-    node_out *newnodeout = malloc(sizeof(node_out));
-    newnodeout->string = _string;
+    node_println *newnodeoprintln = malloc(sizeof(node_println));
+    newnodeoprintln->string = _string;
 
-    newnode.out = newnodeout;
+    newnode.println = newnodeoprintln;
     newnode.data = NULL;
     newnode.code = NULL;
 
@@ -31,7 +31,7 @@ node node_add_data(node_string _string) {
     node_data *newnodedata = malloc(sizeof(node_data));
     newnodedata->string = _string;
 
-    newnode.out = NULL;
+    newnode.println = NULL;
     newnode.data = newnodedata;
     newnode.code = NULL;
 
@@ -45,7 +45,7 @@ node node_add_code(node_string _string) {
     node_code *newnodecode = malloc(sizeof(node_code));
     newnodecode->string = _string;
 
-    newnode.out = NULL;
+    newnode.println = NULL;
     newnode.data = NULL;
     newnode.code = newnodecode;
 

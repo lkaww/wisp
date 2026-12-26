@@ -1,5 +1,5 @@
 # wisp
-A small compiling language. Currently only for linux.
+A small compiling language. Supports inline assembly. Currently only for linux.
 
 ## How to build
 
@@ -31,4 +31,7 @@ out < "is";
 out < "working";
 ```
 
-This example in tests/out.wp
+This example in tests/example.wp
+
+## Documentation
+Current documentation in doc.md

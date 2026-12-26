@@ -1,9 +1,9 @@
-[data] "attr db 97,116,116,114,115,10" [data];
+[data] "attr db 'attrs', 10";
 
-[code] "mov rsi, attr" [code];
-[code] "mov rdx, 6" [code];
-[code] "call mk_out" [code];
+[code] "mov rsi, attr";
+[code] "mov rdx, 6";
+[code] "call println";
 
-out < "are";
-out < "working";
-out < "finally";
+println "are";
+println "working";
+println "finally";

@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
 
@@ -6,27 +7,50 @@
 #include "frontend/ast_nodes.h"
 
 void generate_asm(node *ast, int len, FILE *file) {
-    bool matched_out = false;
+    printf("GENERATING ASM\n");
+
+    bool matched_println = false;
+    bool same_data = false;
 
     fprintf(file, "format ELF64 executable 3\n\n");
     fprintf(file, "segment readable writeable\n");
 
     printf("asm init done\n");
+
+    char **datas = malloc(256 * sizeof(char*));
     
     for (int i = 0; i < len; i++) {
-        if (ast[i].out != NULL) {
-            matched_out = true;
-            printf("asm: matched func out, editing data section\n");
-            printf("\t%s db \"%s\",10\n", ast[i].out->string.value, ast[i].out->string.value);
-            fprintf(file, "\t%s db \"%s\",10\n", ast[i].out->string.value, ast[i].out->string.value);
+        if (ast[i].println != NULL) {
+            matched_println = true;
+            same_data = false;
+
+            for (int j = 0; j < 256; j++) {
+                if (datas[j] == NULL)
+                    break;
+
+                else if (strcmp(ast[i].println->string.value, datas[j]) == 0) {
+                    printf("asm: find same data with %s, skipping\n", ast[i].println->string.value);
+                    same_data = true;
+                    break;
+                }
+            }
+
+            if (!same_data) {
+                printf("asm: matched func println, editing data section\n");
+                printf("\t%s db \"%s\",10\n", ast[i].println->string.value, ast[i].println->string.value);
+                fprintf(file, "\t%s db \"%s\",10\n", ast[i].println->string.value, ast[i].println->string.value);
+                datas[i] = strdup(ast[i].println->string.value);
+            }
         }
 
         else if (ast[i].data != NULL) {
-            printf("asm: matched attr data\n");
+            printf("asm: matched attr data, ignoring same data skipping\n");
             fprintf(file, "\t%s\n", ast[i].data->string.value);
             printf("\t%s\n", ast[i].data->string.value);
         }
     }
+
+    free(datas);
 
     printf("asm data init done\n");
 
@@ -34,11 +58,11 @@ void generate_asm(node *ast, int len, FILE *file) {
     fprintf(file, "\tentry $\n");
 
     for (int i = 0; i < len; i++) {
-        if (ast[i].out != NULL) {
-            printf("asm: matched func out, editing code section\n");
-            fprintf(file, "\t\tmov rsi, %s\n", ast[i].out->string.value);
-            fprintf(file, "\t\tmov rdx, %zu\n", strlen(ast[i].out->string.value) + 1);
-            fprintf(file, "\t\tcall mk_out\n");
+        if (ast[i].println != NULL) {
+            printf("asm: matched func println, editing code section\n");
+            fprintf(file, "\t\tmov rsi, %s\n", ast[i].println->string.value);
+            fprintf(file, "\t\tmov rdx, %zu\n", strlen(ast[i].println->string.value) + 1);
+            fprintf(file, "\t\tcall println\n");
         }
 
         else if (ast[i].code != NULL) {
@@ -52,8 +76,8 @@ void generate_asm(node *ast, int len, FILE *file) {
     fprintf(file, "\t\txor rdi, rdi\n");
     fprintf(file, "\t\tsyscall\n\n");
 
-    if (matched_out) {
-        fprintf(file, "\tmk_out:\n");
+    if (matched_println) {
+        fprintf(file, "\tprintln:\n");
         fprintf(file, "\t\tmov rax, 1\n");
         fprintf(file, "\t\tmov rdi, 1\n");
         fprintf(file, "\t\tsyscall\n");

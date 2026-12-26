@@ -1,9 +1,7 @@
 #pragma once
 
 typedef enum {
-    OUT,
-
-    ARROW_LEFT,
+    PRINTLN,
 
     ATTR_DATA,
     ATTR_CODE,

@@ -7,9 +7,7 @@
 #include "frontend/token.h"
 
 char *token_list[] = {
-    "out",
-
-    "<",
+    "println",
     
     "[data]",
     "[code]",
@@ -17,7 +15,7 @@ char *token_list[] = {
     ";",
 };
 
-const short empty_tokens = 5;
+const short empty_tokens = 4;
 int sources_count = 0;
 
 token *analyze_file(FILE *file, int *count) {
