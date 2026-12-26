@@ -2,7 +2,13 @@
 
 typedef enum {
     OUT,
+
     ARROW_LEFT,
+
+    ATTR_DATA,
+    ATTR_CODE,
+
+    SEMICOLON,
 
     STRING
 } token_type;
