@@ -20,6 +20,7 @@ int main(int argc, char *argv[]) {
 
     if (input == NULL) {
         fprintf(stderr, "no such file: %s\n", argv[1]);
+        fclose(input);
         return 2;
     }
 
@@ -30,6 +31,11 @@ int main(int argc, char *argv[]) {
     int nodes_count = 0;
     node *ast = analyze_tokens(tokens, tokens_count, &nodes_count);
     free(tokens);
+
+    if (ast == NULL) {
+        free(ast);
+        return 4;
+    }
 
     printf("nodes count: %d\n", nodes_count);
 
@@ -42,12 +48,17 @@ int main(int argc, char *argv[]) {
     fclose(outputasm);
 
     char cmd[256];
-    snprintf(cmd, sizeof(cmd), "nasm -f elf64 %s -o %s.o && ld %s.o -o %s", outasm, argv[2], argv[2], argv[2]);
+    snprintf(cmd, sizeof(cmd), "./fasm/fasm %s %s", outasm, argv[2]);
 
     if (system(cmd) != 0) {
-        fprintf(stderr, "nasm/linker failed\n");
+        fprintf(stderr, "fasm failed\n");
         return 3;
     }
+
+    else
+        remove(outasm);
+
+    printf("compiled succesfully\n");
 
     return 0;
 }

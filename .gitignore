@@ -55,4 +55,5 @@ parser.tab.c
 parser.tab.h
 lex.yy.c
 wisp
-./obj
+/obj
+/fasm

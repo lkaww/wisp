@@ -2,12 +2,14 @@
 A small compiling language. Currently only for linux.
 
 ## How to build
-Requiremets:
 
-clang
-GNU Make
+### Requiremets:
 
-Then run:
+* clang
+* GNU Make
+* fasm (see Usage)
+
+Run:
 ```
 git clone https://github.com/lkaww/wisp.git
 cd wisp
@@ -15,29 +17,18 @@ make
 ```
 
 ## Usage
-For using, you need download nasm.
+For using, you need download fasm archive, and unpack it. In release, fasm already installed.
 
-```
+```wp
 ./wisp <input> <output>
 ```
 
 ## Example
 
-Script code:
-```
+```wp
 out < "proto";
 out < "is";
 out < "working";
 ```
 
 This example in tests/out.wp
-
-Console:
-```
-./wisp tests/out.wp out
-./out
-
-proto
-is
-working
-```
