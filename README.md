@@ -5,9 +5,9 @@ A small compiling language. Currently only for linux.
 
 ### Requiremets:
 
-0. clang
-1. GNU Make
-2. fasm (see Usage)
+* clang
+* GNU Make
+* fasm (see Usage)
 
 Run:
 ```
