@@ -40,7 +40,7 @@ int main(int argc, char *argv[]) {
     printf("nodes count: %d\n", nodes_count);
 
     char outasm[256];
-    snprintf(outasm, sizeof(outasm), "%s.asm", argv[2]);
+    snprintf(outasm, sizeof(outasm), "%s.s", argv[2]);
 
     FILE *outputasm = fopen(outasm, "w");
     generate_asm(ast, nodes_count, outputasm);
@@ -55,8 +55,8 @@ int main(int argc, char *argv[]) {
         return 3;
     }
 
-    else
-        remove(outasm);
+    //else
+        //remove(outasm);
 
     printf("compiled succesfully\n");
 

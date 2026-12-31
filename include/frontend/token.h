@@ -6,7 +6,15 @@ typedef enum {
     ATTR_DATA,
     ATTR_CODE,
 
+    CONST,
+
+    TYPE_STRING,
+
+    EQUAL,
+
     SEMICOLON,
+
+    CODE,
 
     STRING
 } token_type;

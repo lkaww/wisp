@@ -1,0 +1,15 @@
+const str variable = "testik";
+
+[data] "ln db 10";
+
+[code] "mov rax, 1";
+[code] "mov rdi, 1";
+[code] "mov rsi, variable";
+[code] "mov rdx, 6";
+[code] "syscall";
+
+[code] "mov rax, 1";
+[code] "mov rdi, 1";
+[code] "mov rsi, ln";
+[code] "mov rdx, 1";
+[code] "syscall";

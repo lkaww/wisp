@@ -12,10 +12,16 @@ char *token_list[] = {
     "[data]",
     "[code]",
 
-    ";",
+    "const",
+
+    "str",
+
+    "=",
+
+    ";"
 };
 
-const short empty_tokens = 4;
+const short empty_tokens = 7;
 int sources_count = 0;
 
 token *analyze_file(FILE *file, int *count) {
@@ -78,6 +84,9 @@ token_source *build_sources(char* str) {
 
                 else
                     is_string = true;
+
+                strncat(token_out, &str[i], 1);
+                is_token_ended = false;
             }
 
             else {
@@ -143,17 +152,23 @@ token *analyze_sources(token_source *tokens_in) {
 
         if (!matched) {
             //printf("haven't matches with empty tokens\n");
-
-            tokens_out[i].type = STRING;
+            printf("token[0]: %c\n", tokens_in[i].value[0]);
             
             if (tokens_in[i].value[0] == '"') {
+                tokens_out[i].type = STRING;
                 size_t len = strlen(tokens_in[i].value);
                 tokens_in[i].value[len - 1] = '\0';
                 tokens_in[i].value++;
+
+                tokens_out[i].string_value = strdup(tokens_in[i].value);
+                printf("token string: %s\n", tokens_out[i].string_value);
             }
-            
-            tokens_out[i].string_value = strdup(tokens_in[i].value);
-            printf("token string: %s\n", tokens_out[i].string_value);
+
+            else {
+                tokens_out[i].type = CODE;
+                tokens_out[i].string_value = strdup(tokens_in[i].value);
+                printf("token code: %s\n", tokens_out[i].string_value);
+            }
         }
     }
     

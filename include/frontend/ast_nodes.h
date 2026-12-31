@@ -1,7 +1,7 @@
 #pragma once
 
 typedef struct {
-    char* value;
+    char *value;
 } node_string;
 
 
@@ -19,8 +19,17 @@ typedef struct {
 
 
 typedef struct {
-    node_println* println;
+    node_string name;
 
-    node_data* data;
-    node_code* code;
+    node_string string;
+} node_var_string;
+
+
+typedef struct {
+    node_println *println;
+
+    node_var_string *var_string;
+
+    node_data *data;
+    node_code *code;
 } node;

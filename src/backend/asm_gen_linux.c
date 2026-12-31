@@ -15,8 +15,6 @@ void generate_asm(node *ast, int len, FILE *file) {
     fprintf(file, "format ELF64 executable 3\n\n");
     fprintf(file, "segment readable writeable\n");
 
-    printf("asm init done\n");
-
     char **datas = malloc(256 * sizeof(char*));
     
     for (int i = 0; i < len; i++) {
@@ -39,7 +37,9 @@ void generate_asm(node *ast, int len, FILE *file) {
                 printf("asm: matched func println, editing data section\n");
                 printf("\t%s db \"%s\",10\n", ast[i].println->string.value, ast[i].println->string.value);
                 fprintf(file, "\t%s db \"%s\",10\n", ast[i].println->string.value, ast[i].println->string.value);
-                datas[i] = strdup(ast[i].println->string.value);
+                
+                if (datas[i] == NULL)
+                    datas[i] = strdup(ast[i].println->string.value);
             }
         }
 
@@ -47,6 +47,32 @@ void generate_asm(node *ast, int len, FILE *file) {
             printf("asm: matched attr data, ignoring same data skipping\n");
             fprintf(file, "\t%s\n", ast[i].data->string.value);
             printf("\t%s\n", ast[i].data->string.value);
+        }
+
+        else if (ast[i].var_string != NULL) {
+            same_data = false;
+
+            for (int j = 0; j < 256; j++) {
+                if (datas[j] == NULL)
+                    break;
+
+                else if (strcmp(ast[i].var_string->name.value, datas[j]) == 0 || strcmp(ast[i].var_string->string.value, datas[j]) == 0) {
+                    printf("asm: find same data with variable %s, skipping\n", ast[i].var_string->name.value);
+                    same_data = true;
+                    break;
+                }
+            }
+
+            if (!same_data) {
+                printf("asm: matched variable declaration, editing data section\n");
+                printf("\t%s db \"%s\"\n", ast[i].var_string->name.value, ast[i].var_string->string.value);
+                fprintf(file, "\t%s db \"%s\"\n", ast[i].var_string->name.value, ast[i].var_string->string.value);
+                
+                if (datas[i] == NULL) {
+                    datas[i] = strdup(ast[i].var_string->name.value);
+                    datas[i+1] = strdup(ast[i].var_string->string.value);
+                }
+            }
         }
     }
 
