@@ -26,9 +26,9 @@ For using, you need download fasm archive, and unpack it. In release, fasm alrea
 ## Example
 
 ```wp
-out < "proto";
-out < "is";
-out < "working";
+println "proto";
+println "is";
+println "working";
 ```
 
 This example in tests/example.wp
